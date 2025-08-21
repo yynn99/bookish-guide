@@ -1,0 +1,1042 @@
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>实本经纪两周年庆典邀请函</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义样式 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#4080FF',
+            accent: '#6AA1FF',
+            gold: '#D4AF37',
+            goldLight: '#F8EFD4',
+            goldDark: '#B8860B',
+            light: '#E8F3FF',
+            dark: '#0E2B5C',
+            base: '#F5F7FA',
+          },
+          fontFamily: {
+            sans: ['PingFang SC', 'Helvetica Neue', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 0 2px 10px rgba(22, 93, 255, 0.3);
+      }
+      .text-shadow-gold {
+        text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+      }
+      .text-glow {
+        text-shadow: 0 0 15px rgba(22, 93, 255, 0.6);
+      }
+      .text-glow-gold {
+        text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+      .animate-float-slow {
+        animation: float 8s ease-in-out infinite;
+      }
+      .animate-float-fast {
+        animation: float 4s ease-in-out infinite;
+      }
+      .animate-pulse-slow {
+        animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      .animate-pulse-glow {
+        animation: pulse-glow 3s ease-in-out infinite;
+      }
+      .glow-border {
+        box-shadow: 0 0 15px rgba(22, 93, 255, 0.4),
+                    0 0 30px rgba(22, 93, 255, 0.2);
+      }
+      .glow-border-gold {
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.4),
+                    0 0 30px rgba(212, 175, 55, 0.2);
+      }
+      .module-hover {
+        transition: all 0.3s ease;
+      }
+      .module-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+      }
+      .page-transition {
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+      .page-enter {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 10px;
+      }
+      .bubble {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.1) 100%);
+        z-index: 0;
+        filter: blur(0.5px);
+        opacity: 0.7;
+      }
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.6);
+        z-index: 0;
+      }
+      .gold-particle {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(212, 175, 55, 0.6);
+        z-index: 0;
+      }
+      .texture-bg {
+        background-image: 
+          radial-gradient(rgba(22, 93, 255, 0.1) 2px, transparent 2px),
+          radial-gradient(rgba(22, 93, 255, 0.05) 3px, transparent 3px);
+        background-size: 50px 50px;
+        background-position: 0 0, 25px 25px;
+      }
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      /* 透明凸起模块样式 */
+      .transparent-module {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        border-radius: 2xl;
+      }
+      /* 图标容器样式 - 确保图标居中且大小正常 */
+      .icon-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .normal-icon {
+        font-size: 4rem; /* 正常图标大小 */
+      }
+      /* 背景容器样式 */
+      .content-background {
+        position: relative;
+        min-height: calc(100vh - 16rem);
+      }
+      .content-background-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+      /* 装饰容器 */
+      .decor-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+      /* 光效 */
+      .light-effect {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 0;
+        opacity: 0.5;
+      }
+      /* 照片预览弹窗 */
+      .photo-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 60;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+      .photo-modal.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .photo-modal-content {
+        max-width: 90%;
+        max-height: 80%;
+        position: relative;
+      }
+      .photo-modal-image {
+        max-width: 100%;
+        max-height: 80vh;
+        object-fit: contain;
+      }
+      .photo-modal-action {
+        position: absolute;
+        bottom: -50px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: rgba(255, 255, 255, 0.9);
+        color: #165DFF;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: background-color 0.2s ease;
+      }
+      .photo-modal-action:hover {
+        background-color: white;
+      }
+      .photo-modal-close {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        color: white;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+      }
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    
+    @keyframes envelopeOpen {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.05) rotate(2deg); }
+      50% { transform: scale(1.1) rotate(0deg); }
+      75% { transform: scale(1.05) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.1); }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-white overflow-x-hidden relative">
+  <!-- 背景粒子效果 -->
+  <div id="particles" class="fixed inset-0 z-0"></div>
+  
+  <!-- 加载页面 -->
+  <div id="loadingPage" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-primary to-dark">
+    <div class="w-20 h-20 border-4 border-white border-t-transparent rounded-full animate-spin mb-6"></div>
+    <h2 class="text-white font-bold text-xl text-glow">加载中...</h2>
+  </div>
+
+  <!-- 主页面 -->
+  <div id="mainPage" class="min-h-screen page-transition page-enter hidden relative z-10">
+    <!-- 头部横幅 - 固定背景图 -->
+    <header class="relative h-64 md:h-80 overflow-hidden">
+      <img id="headerBackground" src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/b376a437e4b2496fb39192b23766dc34~tplv-a9rns2rl98-image.image?rcl=202508201328329E282B8ABC56099ECCEC&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1756272514&amp;x-signature=KELpvKAd9g2eLPbs526XpRM37XY%3D" alt="庆典背景图" class="w-full h-full object-cover">
+    </header>
+
+    <!-- 下半部分内容 - 图片背景（无半透明叠加层） -->
+    <div id="contentBackgroundContainer" class="content-background">
+      <!-- 下半部分背景图片 -->
+      <img id="contentBackground" src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/49809b71c8b140a2b8729ce1017b2f99~tplv-a9rns2rl98-image.image?rcl=20250820145108CAA3778C8E17C16F4F45&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1756277469&amp;x-signature=PNZNlhMYVhb6LBXEtz8oJWsgrJo%3D" alt="下半部分背景图" class="content-background-img">
+      
+      <!-- 模块导航 -->
+      <main class="container mx-auto px-4 py-8 max-w-3xl relative z-10">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 text-white text-shadow">
+        </h2>
+        
+        <!-- 四个模块：上两个下两个排列 -->
+        <div class="grid grid-cols-2 gap-6 mb-6">
+          <!-- 邀请函模块 - 透明凸起样式 -->
+          <div class="transparent-module overflow-hidden cursor-pointer relative group module-hover" onclick="openModule('invitation')">
+            <!-- 气泡装饰 -->
+            <div class="bubble w-8 h-8 top-8 left-8 bg-white/30 animate-float"></div>
+            <div class="bubble w-5 h-5 top-16 left-20 bg-white/20 animate-float-slow"></div>
+            <div class="bubble w-10 h-10 top-24 left-10 bg-white/10 animate-float-fast"></div>
+            
+            <div class="h-48 flex items-center justify-center relative">
+              <div class="icon-container">
+                <!-- 图标恢复正常大小并居中 -->
+                <i class="fa fa-envelope-open text-white animate-float normal-icon" style="animation: envelopeOpen 4s ease-in-out infinite;"></i>
+              </div>
+            </div>
+            <div class="p-4 text-center relative z-10">
+              <h3 class="text-xl font-bold mb-1 text-white">邀请函</h3>
+              <p class="text-white/80 text-sm">查看庆典正式邀请函</p>
+            </div>
+          </div>
+          
+          <!-- 参会指引模块 - 透明凸起样式 -->
+          <div class="transparent-module overflow-hidden cursor-pointer relative group module-hover" onclick="openModule('guide')">
+            <!-- 气泡装饰 -->
+            <div class="bubble w-7 h-7 top-10 left-12 bg-white/30 animate-float-slow"></div>
+            <div class="bubble w-9 h-9 top-20 left-8 bg-white/10 animate-float"></div>
+            <div class="bubble w-4 h-4 top-14 left-22 bg-white/20 animate-float-fast"></div>
+            
+            <div class="h-48 flex items-center justify-center relative">
+              <div class="icon-container">
+                <!-- 图标恢复正常大小并居中 -->
+                <i class="fa fa-map-signs text-white animate-float normal-icon"></i>
+              </div>
+            </div>
+            <div class="p-4 text-center relative z-10">
+              <h3 class="text-xl font-bold mb-1 text-white">参会指引</h3>
+              <p class="text-white/80 text-sm">活动流程与相关信息</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-6">
+          <!-- 专属海报模块 - 透明凸起样式 -->
+          <div class="transparent-module overflow-hidden cursor-pointer relative group module-hover" onclick="openModule('poster')">
+            <!-- 气泡装饰 -->
+            <div class="bubble w-9 h-9 top-12 left-10 bg-white/10 animate-float-fast"></div>
+            <div class="bubble w-5 h-5 top-8 left-20 bg-white/20 animate-float"></div>
+            <div class="bubble w-7 h-7 top-22 left-14 bg-white/30 animate-float-slow"></div>
+            
+            <div class="h-48 flex items-center justify-center relative">
+              <div class="icon-container">
+                <!-- 图标恢复正常大小并居中 -->
+                <i class="fa fa-camera text-white animate-float normal-icon"></i>
+              </div>
+            </div>
+            <div class="p-4 text-center relative z-10">
+              <h3 class="text-xl font-bold mb-1 text-white">专属海报</h3>
+              <p class="text-white/80 text-sm">上传照片生成打卡海报</p>
+            </div>
+          </div>
+          
+          <!-- 精彩瞬间模块 - 透明凸起样式 -->
+          <div class="transparent-module overflow-hidden cursor-pointer relative group module-hover" onclick="openModule('moments')">
+            <!-- 气泡装饰 -->
+            <div class="bubble w-7 h-7 top-9 left-15 bg-white/20 animate-float"></div>
+            <div class="bubble w-6 h-6 top-20 left-9 bg-white/10 animate-float-slow"></div>
+            <div class="bubble w-5 h-5 top-16 left-24 bg-white/30 animate-float-fast"></div>
+            
+            <div class="h-48 flex items-center justify-center relative">
+              <div class="icon-container">
+                <!-- 图标恢复正常大小并居中 -->
+                <i class="fa fa-picture-o text-white animate-float normal-icon"></i>
+              </div>
+            </div>
+            <div class="p-4 text-center relative z-10">
+              <h3 class="text-xl font-bold mb-1 text-white">精彩瞬间</h3>
+              <p class="text-white/80 text-sm">分享活动实时照片</p>
+            </div>
+          </div>
+        </div>
+      </main>
+      
+      <!-- 页脚 -->
+      <footer class="bg-dark/50 backdrop-blur-md text-white py-6 text-center mt-12 relative z-10 border-t border-white/10">
+        <div class="container mx-auto px-4">
+          <div class="flex justify-center space-x-4 mb-4">
+            <a href="#" class="hover:text-white/80 transition-colors p-2 rounded-full hover:bg-white/10"><i class="fa fa-weixin text-xl"></i></a>
+            <a href="#" class="hover:text-white/80 transition-colors p-2 rounded-full hover:bg-white/10"><i class="fa fa-weibo text-xl"></i></a>
+            <a href="#" class="hover:text-white/80 transition-colors p-2 rounded-full hover:bg-white/10"><i class="fa fa-envelope text-xl"></i></a>
+          </div>
+          <p class="text-sm text-white/60">© 2025 实本经纪 版权所有</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 邀请函模块页面 -->
+  <div id="invitationModule" class="fixed inset-0 z-40 page-transition page-enter hidden relative z-20 bg-white">
+    <!-- 装饰容器 -->
+    <div class="decor-container" id="invitationDecor"></div>
+    
+    <div class="absolute top-4 left-4 z-10">
+      <button onclick="closeModule('invitation')" class="glass-effect p-3 rounded-full shadow-lg hover:bg-white/80 transition-all">
+        <i class="fa fa-arrow-left text-dark"></i>
+      </button>
+    </div>
+    <div class="h-full flex items-center justify-center p-0 m-0">
+      <img id="invitationImage" src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/58ae463b5bc24a6997c90274b9211db0~tplv-a9rns2rl98-image.image?rcl=20250820133757C51EC567A16812AF17D2&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1756273077&amp;x-signature=mJfPAyG4%2B4L3X7IV6WiEEyNhGr4%3D" alt="庆典邀请函" class="w-full h-full object-contain">
+    </div>
+  </div>
+
+  <!-- 参会指引模块页面 -->
+  <div id="guideModule" class="fixed inset-0 z-40 page-transition page-enter hidden relative z-20 bg-white">
+    <!-- 装饰容器 -->
+    <div class="decor-container" id="guideDecor"></div>
+    
+    <div class="absolute top-4 left-4 z-10">
+      <button onclick="closeModule('guide')" class="glass-effect p-3 rounded-full shadow-lg hover:bg-white/80 transition-all">
+        <i class="fa fa-arrow-left text-dark"></i>
+      </button>
+    </div>
+    <div class="h-full flex items-center justify-center p-0 m-0">
+      <img id="guideImage1" src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/512444fe4eec4564a1c329aa3f3097f8~tplv-a9rns2rl98-image.image?rcl=20250820150306ADB7C862E999266DEE65&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1756278187&amp;x-signature=c9pE%2BM4agjLvm84LcArGuqnobH4%3D" alt="活动流程" class="w-full h-full object-contain">
+    </div>
+  </div>
+
+  <!-- 专属海报模块页面 -->
+  <div id="posterModule" class="fixed inset-0 z-40 bg-gradient-to-br from-primary/90 to-dark page-transition page-enter hidden relative z-20">
+    <div class="absolute top-4 left-4 z-10">
+      <button onclick="closeModule('poster')" class="glass-effect p-3 rounded-full shadow-lg hover:bg-white/80 transition-all">
+        <i class="fa fa-arrow-left text-dark"></i>
+      </button>
+    </div>
+    <div class="h-full overflow-y-auto p-4">
+      <div class="max-w-2xl mx-auto py-8">
+        <h2 class="text-2xl font-bold text-center mb-8 text-white text-shadow">生成你的专属海报</h2>
+        
+        <!-- 照片上传区域 -->
+        <div class="border-2 border-dashed border-white/30 rounded-xl p-6 text-center mb-8 transition-all hover:border-white/60 glass-effect shadow-md">
+          <i class="fa fa-upload text-4xl text-white mb-3"></i>
+          <h3 class="text-lg font-semibold mb-2 text-white">上传照片</h3>
+          <p class="text-white/70 text-sm mb-4">从相册选择或拍摄照片，生成庆典专属打卡海报</p>
+          
+          <label class="cursor-pointer">
+            <span class="inline-block bg-white text-primary px-6 py-3 rounded-full text-sm font-medium hover:bg-white/90 transition-all shadow-md hover:shadow-lg">
+              选择照片
+            </span>
+            <input type="file" id="posterPhotoUpload" accept="image/*" class="hidden">
+          </label>
+          
+          <!-- 预览区域 -->
+          <div id="posterPreviewContainer" class="mt-6 hidden">
+            <div class="text-sm text-white/80 mb-2">预览:</div>
+            <div class="relative w-full h-64 md:h-80 bg-primary/20 rounded-lg overflow-hidden mx-auto border border-white/20 shadow-inner">
+              <img id="posterPreviewImage" src="" alt="预览照片" class="w-full h-full object-contain">
+              <button id="changePosterPhoto" class="absolute bottom-2 right-2 glass-effect rounded-full p-2 text-dark hover:bg-white transition-all shadow-sm">
+                <i class="fa fa-refresh"></i>
+              </button>
+            </div>
+            <button id="generateCustomPoster" class="mt-4 bg-white text-primary px-6 py-2 rounded-full text-sm font-medium hover:bg-white/90 transition-all shadow">
+              生成海报
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 海报生成结果页面 -->
+  <div id="posterResult" class="fixed inset-0 bg-dark/90 z-50 flex flex-col items-center justify-center p-4 hidden">
+    <div class="absolute top-4 right-4">
+      <button id="closePosterResult" class="text-white bg-white/10 backdrop-blur p-2 rounded-full hover:bg-white/20 transition-all">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+    
+    <h2 class="text-white text-xl font-bold mb-6 text-glow">您的专属纪念海报</h2>
+    
+    <div class="relative bg-transparent rounded-xl shadow-2xl max-w-xs w-full overflow-hidden glow-border-gold">
+      <!-- 海报Canvas容器 - 竖版9:16 -->
+      <canvas id="customPosterCanvas" class="w-full"></canvas>
+    </div>
+    
+    <div class="mt-6 flex flex-col sm:flex-row gap-4">
+      <button id="downloadCustomPoster" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-full shadow-lg transition-all flex-1">
+        <i class="fa fa-download mr-2"></i> 保存海报
+      </button>
+      <button id="remakeCustomPoster" class="bg-white/10 backdrop-blur hover:bg-white/20 text-white font-medium py-3 px-6 rounded-full shadow-lg transition-all flex-1">
+        <i class="fa fa-refresh mr-2"></i> 重新制作
+      </button>
+    </div>
+  </div>
+
+  <!-- 精彩瞬间模块页面 -->
+  <div id="momentsModule" class="fixed inset-0 z-40 bg-gradient-to-br from-primary/90 to-dark page-transition page-enter hidden relative z-20">
+    <div class="absolute top-4 left-4 z-10">
+      <button onclick="closeModule('moments')" class="glass-effect p-3 rounded-full shadow-lg hover:bg-white/80 transition-all">
+        <i class="fa fa-arrow-left text-dark"></i>
+      </button>
+    </div>
+    <div class="h-full overflow-y-auto p-4 pt-20">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-2xl font-bold text-center mb-6 text-white text-shadow">精彩瞬间</h2>
+        
+        <!-- 上传照片按钮 -->
+        <div class="text-center mb-8">
+          <label class="cursor-pointer">
+            <span id="uploadPhotoBtn" class="inline-block bg-white text-primary px-6 py-3 rounded-full text-sm font-medium hover:bg-white/90 transition-all shadow-md hover:shadow-lg">
+              <i class="fa fa-upload mr-2"></i> 上传活动照片
+            </span>
+            <input type="file" id="momentsPhotoUpload" accept="image/*" class="hidden">
+          </label>
+          <p id="photoLimitMessage" class="text-white/70 text-sm mt-2 hidden">已达最大照片数量（12张）</p>
+        </div>
+        
+        <!-- 照片展示区 -->
+        <h3 class="text-lg font-semibold mb-4 text-white">大家的分享</h3>
+        <div id="momentsGrid" class="photo-grid mb-8">
+          <!-- 初始示例照片 -->
+          <img src="https://picsum.photos/id/1005/300/300" alt="活动照片" class="w-full h-32 object-cover rounded-lg shadow transform transition-all hover:scale-105 cursor-pointer">
+          <img src="https://picsum.photos/id/1012/300/300" alt="活动照片" class="w-full h-32 object-cover rounded-lg shadow transform transition-all hover:scale-105 cursor-pointer">
+          <img src="https://picsum.photos/id/1025/300/300" alt="活动照片" class="w-full h-32 object-cover rounded-lg shadow transform transition-all hover:scale-105 cursor-pointer">
+          <img src="https://picsum.photos/id/1074/300/300" alt="活动照片" class="w-full h-32 object-cover rounded-lg shadow transform transition-all hover:scale-105 cursor-pointer">
+          <img src="https://picsum.photos/id/1062/300/300" alt="活动照片" class="w-full h-32 object-cover rounded-lg shadow transform transition-all hover:scale-105 cursor-pointer">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 照片预览和保存弹窗 -->
+  <div id="photoModal" class="photo-modal">
+    <div class="photo-modal-content">
+      <img id="modalImage" src="" alt="照片预览" class="photo-modal-image">
+      <button id="savePhotoBtn" class="photo-modal-action">
+        <i class="fa fa-download"></i> 保存照片
+      </button>
+      <button id="closePhotoModal" class="photo-modal-close">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // 全局变量
+    let uploadedImage = null;
+    const ctx = document.getElementById('customPosterCanvas').getContext('2d');
+    const MAX_PHOTOS = 12; // 最大照片数量
+    
+    // 页面加载完成后显示主页面并创建粒子背景
+    window.addEventListener('DOMContentLoaded', function() {
+      createParticles();
+      
+      setTimeout(() => {
+        document.getElementById('loadingPage').classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          document.getElementById('loadingPage').classList.add('hidden');
+          document.getElementById('mainPage').classList.remove('hidden');
+          setTimeout(() => {
+            document.getElementById('mainPage').classList.remove('page-enter');
+          }, 50);
+        }, 400);
+      }, 1000);
+      
+      // 初始化照片点击事件
+      initPhotoClickEvents();
+    });
+    
+    // 初始化照片点击事件
+    function initPhotoClickEvents() {
+      const momentsGrid = document.getElementById('momentsGrid');
+      const photoModal = document.getElementById('photoModal');
+      const modalImage = document.getElementById('modalImage');
+      const closePhotoModal = document.getElementById('closePhotoModal');
+      const savePhotoBtn = document.getElementById('savePhotoBtn');
+      
+      // 照片点击事件委托
+      momentsGrid.addEventListener('click', function(e) {
+        if (e.target.tagName === 'IMG') {
+          modalImage.src = e.target.src;
+          photoModal.classList.add('active');
+          // 防止背景滚动
+          document.body.style.overflow = 'hidden';
+        }
+      });
+      
+      // 关闭弹窗
+      closePhotoModal.addEventListener('click', function() {
+        photoModal.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+      
+      // 点击弹窗外部关闭
+      photoModal.addEventListener('click', function(e) {
+        if (e.target === photoModal) {
+          photoModal.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+      
+      // 保存照片功能
+      savePhotoBtn.addEventListener('click', function() {
+        if (!modalImage.src) return;
+        
+        // 创建一个链接用于下载
+        const link = document.createElement('a');
+        link.download = '活动精彩瞬间.jpg';
+        link.href = modalImage.src;
+        link.click();
+        
+        // 显示保存成功提示
+        const originalText = savePhotoBtn.innerHTML;
+        savePhotoBtn.innerHTML = '<i class="fa fa-check"></i> 保存成功';
+        
+        setTimeout(() => {
+          savePhotoBtn.innerHTML = originalText;
+          photoModal.classList.remove('active');
+          document.body.style.overflow = '';
+        }, 1500);
+      });
+    }
+    
+    // 检查并更新照片上传状态
+    function updatePhotoUploadStatus() {
+      const photoCount = document.querySelectorAll('#momentsGrid img').length;
+      const uploadBtn = document.getElementById('uploadPhotoBtn');
+      const limitMessage = document.getElementById('photoLimitMessage');
+      
+      if (photoCount >= MAX_PHOTOS) {
+        uploadBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        uploadBtn.disabled = true;
+        limitMessage.classList.remove('hidden');
+      } else {
+        uploadBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        uploadBtn.disabled = false;
+        limitMessage.classList.add('hidden');
+      }
+    }
+    
+    // 创建背景粒子效果
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 50;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // 随机大小和位置
+        const size = Math.random() * 5 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        
+        // 随机动画延迟和持续时间
+        const delay = Math.random() * 5;
+        const duration = Math.random() * 10 + 10;
+        
+        particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+        particlesContainer.appendChild(particle);
+      }
+    }
+    
+    // 创建模块内的动态装饰
+    function createModuleDecorations(moduleId) {
+      const decorContainer = document.getElementById(moduleId);
+      // 清空现有装饰
+      decorContainer.innerHTML = '';
+      
+      // 创建气泡装饰
+      const bubbleCount = 15;
+      for (let i = 0; i < bubbleCount; i++) {
+        const isGold = Math.random() > 0.7; // 30%概率金色气泡
+        const bubble = document.createElement('div');
+        bubble.classList.add(isGold ? 'gold-particle' : 'bubble');
+        
+        // 随机大小和位置
+        const size = Math.random() * 10 + 5;
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${Math.random() * 100}%`;
+        bubble.style.top = `${Math.random() * 100}%`;
+        
+        // 随机动画延迟和持续时间
+        const delay = Math.random() * 5;
+        const duration = Math.random() * 10 + 10;
+        
+        bubble.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+        decorContainer.appendChild(bubble);
+      }
+      
+      // 创建光效
+      const lightEffect1 = document.createElement('div');
+      lightEffect1.classList.add('light-effect', 'animate-pulse-glow');
+      lightEffect1.style.width = '300px';
+      lightEffect1.style.height = '300px';
+      lightEffect1.style.left = '-150px';
+      lightEffect1.style.top = '-150px';
+      lightEffect1.style.background = 'radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0) 70%)';
+      decorContainer.appendChild(lightEffect1);
+      
+      const lightEffect2 = document.createElement('div');
+      lightEffect2.classList.add('light-effect', 'animate-pulse-glow');
+      lightEffect2.style.width = '400px';
+      lightEffect2.style.height = '400px';
+      lightEffect2.style.right = '-200px';
+      lightEffect2.style.bottom = '-200px';
+      lightEffect2.style.background = 'radial-gradient(circle, rgba(22, 93, 255, 0.3) 0%, rgba(22, 93, 255, 0) 70%)';
+      decorContainer.appendChild(lightEffect2);
+    }
+    
+    // 打开模块
+    function openModule(moduleName) {
+      document.getElementById('mainPage').classList.add('opacity-0');
+      setTimeout(() => {
+        document.getElementById('mainPage').classList.add('hidden');
+        const moduleElement = document.getElementById(`${moduleName}Module`);
+        moduleElement.classList.remove('hidden');
+        
+        // 如果是邀请函或参会指引模块，添加装饰
+        if (moduleName === 'invitation' || moduleName === 'guide') {
+          createModuleDecorations(`${moduleName}Decor`);
+        }
+        
+        // 如果是精彩瞬间模块，更新上传状态
+        if (moduleName === 'moments') {
+          updatePhotoUploadStatus();
+        }
+        
+        setTimeout(() => {
+          moduleElement.classList.remove('page-enter');
+        }, 50);
+      }, 300);
+    }
+    
+    // 关闭模块，返回主页面
+    function closeModule(moduleName) {
+      const moduleElement = document.getElementById(`${moduleName}Module`);
+      moduleElement.classList.add('page-enter');
+      setTimeout(() => {
+        moduleElement.classList.add('hidden');
+        document.getElementById('mainPage').classList.remove('hidden', 'opacity-0');
+        // 恢复背景滚动
+        document.body.style.overflow = '';
+      }, 300);
+    }
+    
+    // 专属海报模块功能
+    const posterPhotoUpload = document.getElementById('posterPhotoUpload');
+    const posterPreviewContainer = document.getElementById('posterPreviewContainer');
+    const posterPreviewImage = document.getElementById('posterPreviewImage');
+    const changePosterPhoto = document.getElementById('changePosterPhoto');
+    const generateCustomPoster = document.getElementById('generateCustomPoster');
+    const posterResult = document.getElementById('posterResult');
+    const closePosterResult = document.getElementById('closePosterResult');
+    const downloadCustomPoster = document.getElementById('downloadCustomPoster');
+    const remakeCustomPoster = document.getElementById('remakeCustomPoster');
+    
+    // 照片上传处理
+    posterPhotoUpload.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      // 检查文件类型
+      if (!file.type.match('image.*')) {
+        alert('请上传图片文件');
+        return;
+      }
+      
+      // 读取图片并显示预览
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        uploadedImage = new Image();
+        uploadedImage.onload = function() {
+          posterPreviewImage.src = event.target.result;
+          posterPreviewContainer.classList.remove('hidden');
+        }
+        uploadedImage.src = event.target.result;
+      }
+      reader.readAsDataURL(file);
+    });
+    
+    // 更换照片
+    changePosterPhoto.addEventListener('click', function() {
+      posterPhotoUpload.click();
+    });
+    
+    // 生成海报
+    generateCustomPoster.addEventListener('click', function() {
+      if (!uploadedImage) return;
+      
+      // 设置海报尺寸为9:16（竖版）
+      const canvasWidth = 450;
+      const canvasHeight = 800; // 9:16比例
+      const canvas = document.getElementById('customPosterCanvas');
+      canvas.width = canvasWidth;
+      canvas.height = canvasHeight;
+      
+      // 1. 清除背景（透明背景）
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      
+      // 2. 绘制照片区域（占满整个画布）
+      drawImageProp(ctx, uploadedImage, 0, 0, canvasWidth, canvasHeight);
+      
+      // 3. 绘制大气的蓝金配色边框 - 右上左下蓝色边框有包裹感，金色飘带多波浪更飘逸
+      // 边框宽度
+      const borderWidth = 3;
+      
+      // 左上飘逸的金色飘带形状 - 多波浪设计
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      // 第一段波浪
+      ctx.bezierCurveTo(
+        canvasWidth * 0.15, canvasHeight * 0.05,
+        canvasWidth * 0.1, canvasHeight * 0.15,
+        0, canvasHeight * 0.2
+      );
+      // 第二段波浪
+      ctx.bezierCurveTo(
+        -canvasWidth * 0.05, canvasHeight * 0.25,
+        -canvasWidth * 0.08, canvasHeight * 0.35,
+        0, canvasHeight * 0.4
+      );
+      // 第三段波浪
+      ctx.bezierCurveTo(
+        -canvasWidth * 0.05, canvasHeight * 0.3,
+        -canvasWidth * 0.1, canvasHeight * 0.15,
+        0, 0
+      );
+      ctx.closePath();
+      // 创建金色渐变增加质感
+      const goldGradient1 = ctx.createLinearGradient(0, 0, canvasWidth * 0.2, canvasHeight * 0.2);
+      goldGradient1.addColorStop(0, '#F8EFD4');
+      goldGradient1.addColorStop(0.5, '#D4AF37');
+      goldGradient1.addColorStop(1, '#B8860B');
+      ctx.fillStyle = goldGradient1;
+      ctx.fill();
+      
+      // 右下飘逸的金色飘带形状 - 多波浪设计
+      ctx.beginPath();
+      ctx.moveTo(canvasWidth, canvasHeight);
+      // 第一段波浪
+      ctx.bezierCurveTo(
+        canvasWidth * 0.85, canvasHeight * 0.95,
+        canvasWidth * 0.9, canvasHeight * 0.85,
+        canvasWidth, canvasHeight * 0.8
+      );
+      // 第二段波浪
+      ctx.bezierCurveTo(
+        canvasWidth * 1.05, canvasHeight * 0.75,
+        canvasWidth * 1.08, canvasHeight * 0.65,
+        canvasWidth, canvasHeight * 0.6
+      );
+      // 第三段波浪
+      ctx.bezierCurveTo(
+        canvasWidth * 1.05, canvasHeight * 0.7,
+        canvasWidth * 1.1, canvasHeight * 0.85,
+        canvasWidth, canvasHeight
+      );
+      ctx.closePath();
+      // 创建金色渐变增加质感
+      const goldGradient2 = ctx.createLinearGradient(canvasWidth, canvasHeight, canvasWidth * 0.8, canvasHeight * 0.8);
+      goldGradient2.addColorStop(0, '#F8EFD4');
+      goldGradient2.addColorStop(0.5, '#D4AF37');
+      goldGradient2.addColorStop(1, '#B8860B');
+      ctx.fillStyle = goldGradient2;
+      ctx.fill();
+      
+      // 右上蓝色边框 - 增加包裹感，多段曲线
+      ctx.beginPath();
+      ctx.moveTo(canvasWidth * 0.6, 0);
+      // 顶部曲线
+      ctx.bezierCurveTo(
+        canvasWidth * 0.8, -canvasHeight * 0.02,
+        canvasWidth * 1.02, canvasHeight * 0.1,
+        canvasWidth, canvasHeight * 0.3
+      );
+      // 右侧第一段曲线
+      ctx.bezierCurveTo(
+        canvasWidth, canvasHeight * 0.5,
+        canvasWidth * 0.98, canvasHeight * 0.6,
+        canvasWidth, canvasHeight * 0.7
+      );
+      // 右侧第二段曲线
+      ctx.bezierCurveTo(
+        canvasWidth * 0.98, canvasHeight * 0.8,
+        canvasWidth * 0.85, canvasHeight * 0.85,
+        canvasWidth * 0.7, canvasHeight * 0.8
+      );
+      ctx.strokeStyle = '#165DFF';
+      ctx.lineWidth = borderWidth * 2;
+      ctx.stroke();
+      
+      // 左下蓝色边框 - 增加包裹感，多段曲线
+      ctx.beginPath();
+      ctx.moveTo(canvasWidth * 0.3, canvasHeight);
+      // 底部曲线
+      ctx.bezierCurveTo(
+        canvasWidth * 0.2, canvasHeight * 1.02,
+        -canvasWidth * 0.02, canvasHeight * 0.9,
+        0, canvasHeight * 0.7
+      );
+      // 左侧第一段曲线
+      ctx.bezierCurveTo(
+        0, canvasHeight * 0.5,
+        canvasWidth * 0.02, canvasHeight * 0.4,
+        0, canvasHeight * 0.3
+      );
+      // 左侧第二段曲线
+      ctx.bezierCurveTo(
+        canvasWidth * 0.02, canvasHeight * 0.2,
+        canvasWidth * 0.15, canvasHeight * 0.15,
+        canvasWidth * 0.3, canvasHeight * 0.2
+      );
+      ctx.strokeStyle = '#165DFF';
+      ctx.lineWidth = borderWidth * 2;
+      ctx.stroke();
+      
+      // 添加金色飘带的细节波浪线条，增强飘逸感
+      ctx.beginPath();
+      ctx.moveTo(0, canvasHeight * 0.1);
+      ctx.quadraticCurveTo(
+        canvasWidth * 0.08, canvasHeight * 0.08,
+        canvasWidth * 0.12, canvasHeight * 0.15
+      );
+      ctx.quadraticCurveTo(
+        canvasWidth * 0.15, canvasHeight * 0.22,
+        0, canvasHeight * 0.25
+      );
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.lineWidth = borderWidth;
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.moveTo(canvasWidth, canvasHeight * 0.9);
+      ctx.quadraticCurveTo(
+        canvasWidth * 0.92, canvasHeight * 0.92,
+        canvasWidth * 0.88, canvasHeight * 0.85
+      );
+      ctx.quadraticCurveTo(
+        canvasWidth * 0.85, canvasHeight * 0.78,
+        canvasWidth, canvasHeight * 0.75
+      );
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.lineWidth = borderWidth;
+      ctx.stroke();
+      
+      // 4. 添加标题文字
+      ctx.fillStyle = 'white';
+      ctx.font = 'bold 26px "PingFang SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText('同心破界 · 向新出发', canvasWidth / 2, 30);
+      
+      // 实本经纪两周年庆典 - 右下方，字号变大
+      ctx.fillStyle = '#D4AF37';
+      ctx.font = 'bold 28px "PingFang SC", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('实本经纪两周年庆典', canvasWidth - 30, canvasHeight - 30);
+      
+      // 显示海报结果
+      posterResult.classList.remove('hidden');
+    });
+    
+    // 关闭海报结果
+    closePosterResult.addEventListener('click', function() {
+      posterResult.classList.add('hidden');
+    });
+    
+    // 重新制作海报
+    remakeCustomPoster.addEventListener('click', function() {
+      posterResult.classList.add('hidden');
+      posterPhotoUpload.click();
+    });
+    
+    // 下载海报
+    downloadCustomPoster.addEventListener('click', function() {
+      const canvas = document.getElementById('customPosterCanvas');
+      const link = document.createElement('a');
+      link.download = '实本经纪两周年纪念海报.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+    
+    // 精彩瞬间模块功能
+    const momentsPhotoUpload = document.getElementById('momentsPhotoUpload');
+    const momentsGrid = document.getElementById('momentsGrid');
+    const uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
+    
+    // 点击上传按钮触发文件选择
+    uploadPhotoBtn.addEventListener('click', function(e) {
+      if (!this.disabled) {
+        momentsPhotoUpload.click();
+      }
+    });
+    
+    // 处理照片上传
+    momentsPhotoUpload.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      // 检查照片数量限制
+      const currentPhotos = document.querySelectorAll('#momentsGrid img').length;
+      if (currentPhotos >= MAX_PHOTOS) {
+        alert(`最多只能上传${MAX_PHOTOS}张照片`);
+        return;
+      }
+      
+      if (!file.type.match('image.*')) {
+        alert('请上传图片文件');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = document.createElement('img');
+        img.src = event.target.result;
+        img.alt = '活动照片';
+        img.className = 'w-full h-32 object-cover rounded-lg shadow transform transition-all hover:scale-105 cursor-pointer';
+        
+        // 添加到网格最前面，实现最新照片优先展示
+        momentsGrid.insertBefore(img, momentsGrid.firstChild);
+        
+        // 更新上传状态
+        updatePhotoUploadStatus();
+        
+        // 显示成功提示
+        const originalText = uploadPhotoBtn.innerHTML;
+        uploadPhotoBtn.innerHTML = '<i class="fa fa-check"></i> 上传成功';
+        
+        setTimeout(() => {
+          uploadPhotoBtn.innerHTML = originalText;
+        }, 1500);
+      }
+      reader.readAsDataURL(file);
+    });
+    
+    // 辅助函数：保持比例绘制图片
+    function drawImageProp(ctx, img, x, y, w, h, offsetX = 0.5, offsetY = 0.5) {
+      if (arguments.length === 2) {
+        x = y = 0;
+        w = ctx.canvas.width;
+        h = ctx.canvas.height;
+      }
+      
+      const iw = img.width;
+      const ih = img.height;
+      const r = Math.min(w / iw, h / ih);
+      let nw = iw * r;
+      let nh = ih * r;
+      
+      x = x + (w - nw) * offsetX;
+      y = y + (h - nh) * offsetY;
+      
+      ctx.drawImage(img, x, y, nw, nh);
+    }
+  </script>
+
+
+    
+    </body></html>
